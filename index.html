@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Greenfield Coop</title>
+<meta name="description" content="Member services for Greenfield Multipurpose Cooperative Society (demo).">
+<meta name="theme-color" content="#1f4e3d">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Greenfield">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<style>
+  :root { --green: #1f4e3d; --green-2: #2d6a53; --tint: #eef5f1; --ink: #1d2421; --muted: #5d6b65; --line: #d6e0db; --bg: #f6f8f7; }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  html, body { margin: 0; height: 100%; background: var(--bg); color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
+  #app { position: fixed; inset: 0; width: 100%; height: 100%; border: 0; display: block; background: var(--bg); }
+  .screen { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
+    padding: 28px 24px; text-align: center; background: var(--bg); overflow-y: auto; }
+  .logo { width: 96px; height: 96px; }
+  h1 { font-size: 24px; margin: 14px 0 4px; letter-spacing: -0.01em; }
+  .sub { color: var(--muted); margin: 0 0 26px; font-size: 15px; line-height: 1.45; max-width: 330px; }
+  .card { background: #fff; border: 1px solid var(--line); border-radius: 18px; padding: 20px; width: 100%; max-width: 360px; text-align: left; }
+  .card h2 { font-size: 16px; margin: 0 0 10px; }
+  .card p { margin: 0 0 10px; font-size: 14px; line-height: 1.5; color: var(--ink); }
+  .card ol { margin: 0; padding-left: 20px; font-size: 14px; line-height: 1.6; }
+  .btn { display: block; width: 100%; max-width: 360px; border: 0; border-radius: 14px; padding: 15px 18px; font-size: 16px; font-weight: 700;
+    background: var(--green); color: #fff; cursor: pointer; margin-top: 14px; font-family: inherit; }
+  .btn.light { background: transparent; color: var(--green); border: 1.5px solid var(--green); }
+  .link { background: none; border: 0; color: var(--green); font-size: 15px; font-weight: 600; margin-top: 18px; cursor: pointer; font-family: inherit; text-decoration: underline; }
+  .note { font-size: 13px; color: var(--muted); margin-top: 14px; max-width: 340px; line-height: 1.45; }
+  .ok { color: var(--green); font-weight: 700; }
+  .spin { width: 34px; height: 34px; border-radius: 50%; border: 3px solid var(--tint); border-top-color: var(--green); animation: r 0.9s linear infinite; margin: 26px auto 10px; }
+  @keyframes r { to { transform: rotate(360deg); } }
+  .share { display: inline-block; vertical-align: -3px; width: 16px; height: 18px; }
+</style>
+</head>
+<body>
+
+<!-- Opening (shown while the member page loads) -->
+<div class="screen" id="splash" hidden>
+  <img class="logo" src="icons/logo.png" alt="">
+  <h1 id="splashName">Greenfield Coop</h1>
+  <div class="spin" aria-hidden="true"></div>
+  <p class="sub" id="splashMsg">Opening…</p>
+  <button class="btn light" id="retryBtn" hidden>Try again</button>
+</div>
+
+<!-- No internet -->
+<div class="screen" id="offline" hidden>
+  <img class="logo" src="icons/logo.png" alt="">
+  <h1>You're offline</h1>
+  <p class="sub">Connect to the internet (data or Wi-Fi), then try again.</p>
+  <button class="btn" id="offlineBtn">Try again</button>
+</div>
+
+<!-- Welcome: opened in a browser, not installed yet -->
+<div class="screen" id="welcome" hidden>
+  <img class="logo" src="icons/logo.png" alt="">
+  <h1 id="welcomeName">Greenfield Coop</h1>
+  <p class="sub">Your cooperative on your phone: your record, your account and your requests.</p>
+
+  <div class="card" id="howAndroid" hidden>
+    <h2>Install the app</h2>
+    <p>One tap puts the app on your home screen. After that, open it like any other app. No link needed.</p>
+  </div>
+  <button class="btn" id="installBtn" hidden>Install the app</button>
+
+  <div class="card" id="howAndroidMenu" hidden>
+    <h2>Install the app</h2>
+    <ol>
+      <li>Open this page in <b>Chrome</b>.</li>
+      <li>Tap the menu <b>⋮</b> at the top right.</li>
+      <li>Tap <b>Install app</b> (or <b>Add to Home screen</b>), then <b>Install</b>.</li>
+    </ol>
+  </div>
+
+  <div class="card" id="howIos" hidden>
+    <h2>Add the app to your iPhone</h2>
+    <ol>
+      <li>Open this page in <b>Safari</b>.</li>
+      <li>Tap <b>Share</b>
+        <svg class="share" viewBox="0 0 16 18" fill="none" stroke="#1f4e3d" stroke-width="1.6"><path d="M8 11V1M4.5 4.5 8 1l3.5 3.5M3 7H1.5v10h13V7H13"/></svg>
+        at the bottom of the screen.</li>
+      <li>Scroll down and tap <b>Add to Home Screen</b>, then <b>Add</b>.</li>
+    </ol>
+  </div>
+
+  <div class="card" id="howInApp" hidden>
+    <h2>Open this page in your browser first</h2>
+    <p>This page is open inside another app (such as WhatsApp or Facebook), which can't install apps.</p>
+    <p>Tap the menu <b>⋮</b> or <b>…</b> and choose <b>Open in browser</b> (Chrome, or Safari on iPhone). Then install from there.</p>
+  </div>
+
+  <p class="note ok" id="installed" hidden>Installed. Open <b id="installedName">Greenfield</b> from your home screen.</p>
+
+  <button class="link" id="continueBtn">Continue without installing</button>
+  <p class="note">Already a member? Sign in with your Member ID or phone number and your password.</p>
+</div>
+
+<iframe id="app" title="Greenfield Coop" allow="clipboard-write" referrerpolicy="no-referrer-when-downgrade" hidden></iframe>
+
+<script>
+/* ===== Settings for this cooperative: the only lines that change for another cooperative ===== */
+var APP = {
+  name: 'Greenfield Coop',
+  shortName: 'Greenfield',
+  // the member page (Apps Script web app, "Deploy → Manage deployments" link ending in /exec)
+  url: 'https://script.google.com/macros/s/AKfycby96u_3poVSk6mBk4jJD48q2h9aSCkKoygtfJq3K0PPDakwYcFm_ddUAAj48TS9L0tlMA/exec'
+};
+/* ============================================================================================== */
+
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var show = function (id, on) { $(id).hidden = !on; };
+  var store = { get: function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
+    set: function (k, v) { try { localStorage.setItem(k, v); } catch (e) { } } };
+  var ua = navigator.userAgent || '';
+  var standalone = (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true;
+  var ios = /iphone|ipad|ipod/i.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+  var inApp = /FBAN|FBAV|Instagram|Line\/|WhatsApp|Twitter|Snapchat|; wv\)/i.test(ua);
+  var deferred = null, loaded = false, timer = null;
+
+  document.title = APP.name;
+  $('splashName').textContent = APP.name; $('welcomeName').textContent = APP.name; $('installedName').textContent = APP.shortName;
+
+  function screen(which) { ['splash', 'offline', 'welcome'].forEach(function (s) { show(s, s === which); }); }
+
+  function openApp() {
+    if (!navigator.onLine) { screen('offline'); return; }
+    screen('splash'); show('retryBtn', false); $('splashMsg').textContent = 'Opening…';
+    loaded = false;
+    var f = $('app');
+    f.onload = function () { loaded = true; clearTimeout(timer); f.hidden = false; screen(null); };
+    f.src = APP.url + (APP.url.indexOf('?') < 0 ? '?' : '&') + 'v=' + Date.now();
+    clearTimeout(timer);
+    timer = setTimeout(function () {
+      if (loaded) return;
+      $('splashMsg').textContent = 'This is taking longer than usual. Check your internet, then try again.';
+      show('retryBtn', true);
+    }, 25000);
+  }
+
+  function welcome() {
+    screen('welcome');
+    if (inApp) { show('howInApp', true); return; }
+    if (ios) { show('howIos', true); return; }
+    // Android / Chrome: the browser offers the install itself (beforeinstallprompt); otherwise, the menu steps
+    setTimeout(function () { if (!deferred && $('installed').hidden) show('howAndroidMenu', true); }, 1500);
+  }
+
+  window.addEventListener('beforeinstallprompt', function (e) {
+    e.preventDefault(); deferred = e;
+    show('howAndroidMenu', false); show('howAndroid', true); show('installBtn', true);
+  });
+  $('installBtn').onclick = function () {
+    if (!deferred) return;
+    deferred.prompt();
+    deferred.userChoice.then(function (c) {
+      if (c && c.outcome === 'accepted') { show('installBtn', false); show('howAndroid', false); show('installed', true); }
+      deferred = null;
+    });
+  };
+  window.addEventListener('appinstalled', function () {
+    show('installBtn', false); show('howAndroid', false); show('howAndroidMenu', false); show('installed', true);
+  });
+  $('continueBtn').onclick = function () { store.set('coopAppContinue', '1'); openApp(); };
+  $('retryBtn').onclick = openApp;
+  $('offlineBtn').onclick = openApp;
+  window.addEventListener('online', function () { if (!$('offline').hidden) openApp(); });
+
+  if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+    navigator.serviceWorker.register('sw.js').catch(function () { });
+  }
+
+  // Installed app, or someone who chose to continue in the browser before: straight to the member page.
+  if (standalone || store.get('coopAppContinue') === '1' || /[?&]open=1/.test(location.search)) openApp();
+  else welcome();
+})();
+</script>
+</body>
+</html>
