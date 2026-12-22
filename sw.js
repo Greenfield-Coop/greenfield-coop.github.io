@@ -1,7 +1,7 @@
 // Keeps the app's own opening screen on the phone, so it opens (and can say "you're offline") without the internet.
 // The member page itself always comes fresh from the internet.
-const CACHE = 'coop-app-v1';
-const SHELL = ['./', './index.html', './manifest.webmanifest', './icons/logo.png', './icons/icon-192.png'];
+const CACHE = 'coop-app-v2';
+const SHELL = ['./', './index.html', './manifest.webmanifest', './logo.png', './icon-192.png'];
 
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL)));
