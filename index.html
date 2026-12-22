@@ -72,7 +72,8 @@
   <button class="btn" id="installBtn" hidden>Install the app</button>
 
   <div class="card" id="howAndroidMenu" hidden>
-    <h2>Install the app</h2>
+    <h2>Install on Android</h2>
+    <p>No Install button here yet? Use Chrome's menu, or reload this page.</p>
     <ol>
       <li>Open this page in <b>Chrome</b>.</li>
       <li>Tap the menu <b>⋮</b> at the top right.</li>
@@ -110,8 +111,9 @@
 var APP = {
   name: 'Greenfield Coop',
   shortName: 'Greenfield',
-  // the member page (Apps Script web app, "Deploy → Manage deployments" link ending in /exec)
-  url: 'https://script.google.com/macros/s/AKfycby96u_3poVSk6mBk4jJD48q2h9aSCkKoygtfJq3K0PPDakwYcFm_ddUAAj48TS9L0tlMA/exec'
+  // the member page (Apps Script web app link ending in /exec). "a/~/" after script.google.com/ stops the
+  // "Sorry, unable to open the file at present" page for people signed in to more than one Google account.
+  url: 'https://script.google.com/a/~/macros/s/AKfycby96u_3poVSk6mBk4jJD48q2h9aSCkKoygtfJq3K0PPDakwYcFm_ddUAAj48TS9L0tlMA/exec'
 };
 /* ============================================================================================== */
 
