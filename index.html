@@ -139,7 +139,7 @@ var APP = {
     loaded = false;
     var f = $('app');
     f.onload = function () { loaded = true; clearTimeout(timer); f.hidden = false; screen(null); };
-    f.src = APP.url + (APP.url.indexOf('?') < 0 ? '?' : '&') + 'v=' + Date.now();
+    f.src = APP.url + (APP.url.indexOf('?') < 0 ? '?' : '&') + 'v=' + Date.now() + (standalone ? '&i=1' : '');
     clearTimeout(timer);
     timer = setTimeout(function () {
       if (loaded) return;
